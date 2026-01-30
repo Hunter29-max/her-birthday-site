@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+<title>Happy Birthday, My Wifiee 💖</title> 
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand&display=swap" rel="stylesheet"> 
+
+<style>
+
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #ffe0ec, #d8eaff);
+  font-family: 'Quicksand', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  flex-direction: column;
+  text-align: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Envelope */
+
+.envelope-container {
+  position: relative;
+  width: 250px;
+  height: 150px;
+  margin: 20px auto;
+  cursor: pointer;
+}
+
+.envelope {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff6f91;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.flap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  top: 0;
+  left: 0;
+  border-left: 125px solid transparent;
+  border-right: 125px solid transparent;
+  border-top: 75px solid #ff4d6d;
+  transform-origin: top;
+  transition: 0.5s;
+  z-index: 2;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.card {
+  position: absolute;
+  width: 90%;
+  height: 80%;
+  top: 10%;
+  left: 5%;
+  background: #fff;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(100%);
+  transition: 0.5s ease 0.5s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  opacity: 0;
+}
+
+.envelope.open .card {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.wish {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.4em;
+  color: #ff4d6d;
+}
+
+/* Main */
+
+.main-content {
+  display: none;
+}
+
+.main-content.show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3em;
+  color: #ff4d6d;
+}
+
+h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.7em;
+}
+
+/* Countdown */
+
+.countdown {
+  font-size: 1.2em;
+  margin: 15px 0;
+  color: #ff4d6d;
+  background: rgba(255,255,255,0.7);
+  padding: 10px 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Message */
+
+.message {
+  margin: 20px;
+  font-size: 1.1em;
+  max-width: 90%;
+  color: #6a0572;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none;
+}
+
+.photo {
+  margin: 20px auto;
+  border-radius: 20px;
+  max-width: 90%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* Button */
+
+button {
+  margin: 20px;
+  padding: 12px 25px;
+  background-color: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #e33a57;
+}
+
+/* Hearts */
+
+.heart {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #ff4d6d;
+  transform: rotate(45deg);
+  opacity: 0.5;
+  animation: float 6s infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #ff4d6d;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -7px;
+}
+
+.heart::after {
+  left: -7px;
+}
+
+@keyframes float {
+  from { transform: translateY(0) rotate(45deg); }
+  to { transform: translateY(-100vh) rotate(45deg); opacity:0; }
+}
+
+</style> 
+</head> 
+
+
+<body> 
+
+<!-- Envelope -->
+
+<div class="envelope-container" onclick="openEnvelope()"> 
+  <div class="envelope" id="envelope"> 
+    <div class="flap"></div> 
+    <div class="card"> 
+      <div class="wish">
+        Happy Birthday My Blushy Tomato 💖
+      </div> 
+    </div> 
+  </div> 
+</div> 
+
+
+<!-- Main -->
+
+<div class="main-content" id="mainContent"> 
+
+<h1>Happy Birthday My Wifiee 🎂</h1> 
+<h2>From Your Sirji 💝</h2> 
+
+<!-- Countdown -->
+<div id="countdown" class="countdown"></div>
+
+<button onclick="showSurprise()">✨ Tap for Surprise ✨</button> 
+
+
+<div class="message hidden" id="surpriseMessage"> 
+
+<img src="https://i.imgur.com/bpuvEU2.jpeg" class="photo">
+
+<br><br>
+
+Madam Ji 🎀<br><br>
+
+You are my forever, my heart, my home 💞<br>
+Thank you for loving me the way you do 🥰<br>
+I promise to stand by you always 💍<br><br>
+
+Forever Yours 💌<br>
+Your Sirji
+
+</div> 
+
+</div> 
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.6.0/confetti.min.js"></script> 
+
+
+<script>
+
+/* Envelope */
+
+function openEnvelope() {
+  document.getElementById('envelope').classList.add('open');
+
+  setTimeout(() => {
+    document.querySelector('.envelope-container').style.display="none";
+    document.getElementById('mainContent').classList.add('show');
+  },1000);
+}
+
+
+/* Surprise */
+
+function showSurprise() {
+
+  const msg = document.getElementById('surpriseMessage');
+  msg.classList.remove('hidden');
+
+  document.querySelector('button').style.display="none";
+
+  confetti({
+    particleCount: 80,
+    spread: 60,
+    origin: { y: 0.6 }
+  });
+
+  for(let i=0;i<8;i++){
+    const heart=document.createElement('div');
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }
+}
+
+
+/* Countdown */
+
+function startCountdown() {
+
+  // Change year if needed
+  const birthday = new Date("March 4, 2026 00:00:00").getTime();
+
+  setInterval(() => {
+
+    const now = new Date().getTime();
+    const diff = birthday - now;
+
+    if(diff <= 0){
+      document.getElementById("countdown").innerHTML =
+      "🎉 Happy Birthday My Love! 🎂💖";
+      return;
+    }
+
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff/(1000*60*60))%24);
+    const m = Math.floor((diff/(1000*60))%60);
+    const s = Math.floor((diff/1000)%60);
+
+    document.getElementById("countdown").innerHTML =
+    `⏳ ${d} Days ${h}h ${m}m ${s}s Left 💝`;
+
+  },1000);
+}
+
+startCountdown();
+
+</script> 
+
+
+</body>
+  </html>
